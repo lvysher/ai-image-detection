@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Image Detector</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>AI Image Detector</h1>
+    <p class="subtitle">Upload an image to see if it’s likely AI-generated or human-made.</p>
+
+    <div class="upload-section">
+      <label for="file-input" class="file-label">
+        <span class="file-label-text">Choose image</span>
+        <input type="file" id="file-input" accept="image/*" hidden>
+      </label>
+      <button type="button" id="analyze-btn" disabled>Analyze</button>
+    </div>
+
+    <div id="preview-area" class="preview-area" hidden></div>
+
+    <div id="status" class="status" aria-live="polite"></div>
+    <div id="result" class="result" hidden aria-live="polite">
+      <div class="result-label" id="result-label"></div>
+      <div class="result-bars">
+        <div class="bar-row">
+          <span class="bar-label">AI-generated</span>
+          <div class="bar-track"><div class="bar-fill bar-ai" id="bar-ai"></div></div>
+          <span class="bar-pct" id="pct-ai">0%</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">Human</span>
+          <div class="bar-track"><div class="bar-fill bar-human" id="bar-human"></div></div>
+          <span class="bar-pct" id="pct-human">0%</span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
